@@ -1,35 +1,44 @@
-// CalculatorTutorial.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+#include <sstream>
+#include <string>
 #include "Calculator.h"
-
-using namespace std;
 
 int main()
 {
-    double x = 0.0;
-    double y = 0.0;
-    double result = 0.0;
-    char oper = '+';
+    std::cout << "Calculator Console Application\n\n"
+              << "Enter an expression such as 12.5 * 2. Type q to quit.\n";
 
-    cout << "Calculator Console Application" << endl << endl;
-    cout << "Please enter the operation to perform. Format: a+b | a-b | a*b | a/b" << endl;
-
-    Calculator c;
-    while (true)
+    Calculator calculator;
+    std::string line;
+    while (std::getline(std::cin, line))
     {
-        cin >> x >> oper >> y;
-        if (oper == '/' && y == 0)
+        if (line == "q" || line == "Q")
         {
-            cout << "Math error: Attempted to divide by zero!" << endl;
+            break;
+        }
+
+        std::istringstream expression(line);
+        double left = 0.0;
+        double right = 0.0;
+        char operation = '\0';
+        char extra = '\0';
+        if (!(expression >> left >> operation >> right) || expression >> extra)
+        {
+            std::cout << "Enter an expression in the form a + b.\n";
             continue;
         }
-        else
+        if (operation != '+' && operation != '-' && operation != '*' && operation != '/')
         {
-            result = c.Calculate(x, oper, y);
+            std::cout << "Supported operations are +, -, *, and /.\n";
+            continue;
         }
-        cout << "Result " << "of " << x << oper << y << " is: " << result << endl;
+        if (operation == '/' && right == 0)
+        {
+            std::cout << "Math error: Attempted to divide by zero!\n";
+            continue;
+        }
+        std::cout << "Result of " << left << ' ' << operation << ' ' << right << " is: "
+                  << calculator.Calculate(left, operation, right) << '\n';
     }
 
     return 0;
