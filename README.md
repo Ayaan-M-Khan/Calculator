@@ -1,5 +1,7 @@
 # Calculator
 
+The project version is in [VERSION](VERSION).
+
 A C++ console calculator that evaluates addition, subtraction, multiplication, and division. It accepts decimal operands and reports invalid expressions and division by zero.
 
 ## Build and run on Windows
