@@ -1,8 +1,8 @@
 # Calculator
 
-The project version is in [VERSION](VERSION).
-
 A C++ console calculator that evaluates addition, subtraction, multiplication, and division. It accepts decimal operands and reports invalid expressions and division by zero.
+
+[Source release v0.1.0](https://github.com/Ayaan-M-Khan/Calculator/releases/tag/v0.1.0) · [Version file](VERSION)
 
 ## Build and run on Windows
 
